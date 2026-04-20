@@ -1,0 +1,66 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-07-11 13:16:47.390099",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sso_jwt_link",
+  "session_link",
+  "client_id",
+  "secret_id",
+  "return_url"
+ ],
+ "fields": [
+  {
+   "fieldname": "sso_jwt_link",
+   "fieldtype": "Data",
+   "label": "SSO Jwt Link"
+  },
+  {
+   "fieldname": "session_link",
+   "fieldtype": "Data",
+   "label": "Session Link"
+  },
+  {
+   "fieldname": "client_id",
+   "fieldtype": "Data",
+   "label": "Client ID"
+  },
+  {
+   "fieldname": "secret_id",
+   "fieldtype": "Data",
+   "label": "Secret ID"
+  },
+  {
+   "fieldname": "return_url",
+   "fieldtype": "Data",
+   "label": "Return Url"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-07-11 15:26:47.298187",
+ "modified_by": "Administrator",
+ "module": "NIT Theme",
+ "name": "NIT SSO Links",
+ "owner": "vinod@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

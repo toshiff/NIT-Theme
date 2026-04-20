@@ -1,0 +1,2 @@
+(()=>{(function(){var o;let e=()=>{let t="/assets/nit_theme/images/NIT/deskfavicon.png";document.querySelectorAll("link[rel='icon'], link[rel='shortcut icon']").forEach(c=>c.remove());let n=document.createElement("link");n.rel="icon",n.href=t,document.head.appendChild(n),console.log("Favicon set:",t)};e(),document.addEventListener("DOMContentLoaded",e),(o=window.frappe)!=null&&o.router&&frappe.router.on("change",e)})();})();
+//# sourceMappingURL=favicon.bundle.CLLX6W3V.js.map

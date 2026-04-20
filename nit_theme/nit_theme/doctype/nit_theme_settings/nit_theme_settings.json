@@ -1,0 +1,140 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-11-15 02:03:08.932985",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "login_settings_tab",
+  "rsa_private_key",
+  "rsa_public_key",
+  "column_break_mrha",
+  "enable_login_with_otp",
+  "enable_login_with_rsa_encryption",
+  "otp_based_login",
+  "support_web_form_settings_tab",
+  "google_captcha_secret_key",
+  "lok_adalat_settings_tab",
+  "message_for_restricted_field",
+  "mpsso_tab",
+  "sso_application_code",
+  "sso_iv_code",
+  "sso_key",
+  "column_break_grlw",
+  "sso_api_key"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "enable_login_with_otp",
+   "fieldtype": "Check",
+   "label": "Enable Login with OTP"
+  },
+  {
+   "fieldname": "google_captcha_secret_key",
+   "fieldtype": "Password",
+   "label": "Google Captcha Secret Key"
+  },
+  {
+   "fieldname": "login_settings_tab",
+   "fieldtype": "Tab Break",
+   "label": "Login Settings"
+  },
+  {
+   "fieldname": "rsa_private_key",
+   "fieldtype": "Attach",
+   "label": "RSA Private Key"
+  },
+  {
+   "fieldname": "rsa_public_key",
+   "fieldtype": "Attach",
+   "label": "RSA Public Key"
+  },
+  {
+   "fieldname": "column_break_mrha",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_login_with_rsa_encryption",
+   "fieldtype": "Check",
+   "label": "Enable Login with RSA Encryption"
+  },
+  {
+   "fieldname": "support_web_form_settings_tab",
+   "fieldtype": "Tab Break",
+   "label": "Support Web Form Settings"
+  },
+  {
+   "fieldname": "lok_adalat_settings_tab",
+   "fieldtype": "Tab Break",
+   "label": "Lok Adalat Settings"
+  },
+  {
+   "default": "This feature is locked due to Lok Adalat please try again later",
+   "fieldname": "message_for_restricted_field",
+   "fieldtype": "Small Text",
+   "label": "Message for Restricted Field"
+  },
+  {
+   "fieldname": "mpsso_tab",
+   "fieldtype": "Tab Break",
+   "label": "MPSSO"
+  },
+  {
+   "fieldname": "sso_application_code",
+   "fieldtype": "Data",
+   "label": "SSO Application Code"
+  },
+  {
+   "fieldname": "sso_key",
+   "fieldtype": "Attach",
+   "label": "SSO Key"
+  },
+  {
+   "fieldname": "column_break_grlw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sso_api_key",
+   "fieldtype": "Data",
+   "label": "SSO API KEY"
+  },
+  {
+   "fieldname": "sso_iv_code",
+   "fieldtype": "Data",
+   "label": "SSO IV Code"
+  },
+  {
+   "default": "0",
+   "fieldname": "otp_based_login",
+   "fieldtype": "Check",
+   "label": "OTP Based Login"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-08-29 14:59:03.923112",
+ "modified_by": "Administrator",
+ "module": "NIT Theme",
+ "name": "NIT Theme Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

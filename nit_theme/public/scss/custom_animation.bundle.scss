@@ -1,0 +1,12 @@
+/* Added By Rajat Date: 27-12-2025 
+We have shifted this logic to custom_uploadfile.js
+HIDE LINK AND LIBRARY BUTTON FROM FILE UPLOAD  	
+.file-upload-area .btn-file-upload:nth-child(2),
+.file-upload-area .btn-file-upload:nth-child(3),
+.file-upload-area .btn-file-upload:nth-child(4) {
+	display: none !important;
+}
+*/
+
+/* USE THIS CLASS IN YOUR HTML: */
+/* <span class="navbar-text-animated">NIT</span> */

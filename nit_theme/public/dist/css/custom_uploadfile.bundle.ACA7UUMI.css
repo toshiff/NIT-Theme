@@ -1,0 +1,238 @@
+/* ../../../../../tmp/tmp-824-ADekUHXHOoCP/nit_theme/nit_theme/public/scss/custom_uploadfile.bundle.css */
+.navbar-text-animated {
+  font-family: "Courier New", monospace;
+  overflow: hidden;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff00);
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  margin: 0;
+  animation: hidden-typing 6s infinite, gradient-flow 4s infinite linear;
+}
+.navbar-text-animated::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: transparent;
+  animation: hidden-blink 1s step-end infinite;
+}
+.navbar-text-animated span,
+.navbar-text-animated i,
+.navbar-text-animated .icon {
+  display: inline-block;
+  animation: none !important;
+  background: none !important;
+}
+@keyframes hidden-typing {
+  0% {
+    width: 0;
+  }
+  40% {
+    width: 100%;
+  }
+  60% {
+    width: 100%;
+  }
+  100% {
+    width: 0;
+  }
+}
+@keyframes hidden-blink {
+  0%, 100% {
+    background: transparent;
+  }
+  50% {
+    background: transparent;
+  }
+}
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+.navbar-text-animated {
+  font-family: "Courier New", monospace;
+  overflow: hidden;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff00);
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  margin: 0;
+  padding: 0 5px;
+  animation: hidden-typing 6s infinite, gradient-flow 4s infinite linear;
+}
+.navbar-text-animated > * {
+  animation: none !important;
+  background: none !important;
+  display: inline-block;
+}
+.navbar-text-no-cursor {
+  border: none !important;
+}
+.navbar-text-no-cursor::before,
+.navbar-text-no-cursor::after {
+  display: none !important;
+  content: none !important;
+}
+@keyframes hidden-typing {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  15% {
+    width: 0;
+    opacity: 1;
+  }
+  40% {
+    width: 100%;
+    opacity: 1;
+  }
+  60% {
+    width: 100%;
+    opacity: 1;
+  }
+  85% {
+    width: 0;
+    opacity: 1;
+  }
+  100% {
+    width: 0;
+    opacity: 0;
+  }
+}
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+.navbar .navbar-text-animated,
+header .navbar-text-animated,
+.navbar-text-animated.navbar-text-no-cursor {
+  font-family: "Courier New", monospace;
+  overflow: hidden;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff00);
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  animation: hidden-typing 6s infinite, gradient-flow 4s infinite linear;
+}
+.navbar-brand,
+.navbar-brand img,
+.app-logo,
+.navbar .search-bar,
+.navbar .form-control,
+.navbar .input-group,
+.navbar .navbar-search,
+.navbar #navbar-search,
+.navbar-nav,
+.nav-item,
+.nav-link,
+.dropdown-menu,
+.btn,
+.zoom-icon,
+.notifications-icon,
+.dropdown-help,
+.dropdown-navbar-user {
+  animation: none !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: inherit !important;
+  border: none !important;
+}
+.navbar-brand *,
+.navbar-brand img *,
+.app-logo *,
+.navbar .search-bar *,
+.navbar .form-control *,
+.navbar .input-group *,
+.navbar .navbar-search *,
+.navbar #navbar-search *,
+.navbar-nav *,
+.nav-item *,
+.nav-link *,
+.dropdown-menu *,
+.btn *,
+.zoom-icon *,
+.notifications-icon *,
+.dropdown-help *,
+.dropdown-navbar-user * {
+  animation: none !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+}
+.search-bar,
+#navbar-search,
+.search-icon,
+.search-bar .form-control,
+.search-bar .input-group {
+  animation: none !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: inherit !important;
+  border: 1px solid #d1d8dd !important;
+}
+.search-bar svg,
+.search-bar .icon,
+#navbar-search svg,
+#navbar-search .icon,
+.search-icon svg,
+.search-icon .icon,
+.search-bar .form-control svg,
+.search-bar .form-control .icon,
+.search-bar .input-group svg,
+.search-bar .input-group .icon {
+  color: #8d99a6 !important;
+  animation: none !important;
+}
+.navbar-brand,
+.logo-container,
+.app-logo {
+  animation: none !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+}
+.navbar-brand img,
+.logo-container img,
+.app-logo img {
+  animation: none !important;
+  background: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+@media (max-width: 768px) {
+  .navbar-text-animated {
+    font-size: 1rem;
+    animation-duration: 8s, 6s;
+  }
+}
+/*# sourceMappingURL=custom_uploadfile.bundle.ACA7UUMI.css.map */

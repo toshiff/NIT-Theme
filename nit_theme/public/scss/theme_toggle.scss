@@ -1,0 +1,84 @@
+/* NIT Theme Toggle using Frappe Standard Switch Styles */
+
+.nit-theme-switcher-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 5px !important;
+    margin: 0 !important;
+    list-style: none !important;
+    gap: 0 !important;
+}
+
+/* Theme Labels */
+.nit-theme-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    user-select: none;
+}
+
+[data-nit-theme="orange"] .label-orange { color: #f36100; }
+[data-nit-theme="blue"] .label-blue { color: #20558a; }
+
+/* The standard switch container */
+.nit-theme-switcher-wrapper .switch {
+    position: relative;
+    display: inline-block;
+    width: 32px;
+    height: 18px;
+    margin-bottom: 0;
+}
+
+/* Hide default HTML checkbox */
+.nit-theme-switcher-wrapper .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* The slider */
+.nit-theme-switcher-wrapper .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #f36100; /* Default Orange */
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.nit-theme-switcher-wrapper .slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Checked State (Blue) */
+.nit-theme-switcher-wrapper input:checked + .slider {
+    background-color: #20558a;
+}
+
+.nit-theme-switcher-wrapper input:checked + .slider:before {
+    transform: translateX(14px);
+}
+
+/* Hover effects */
+.nit-theme-switcher-wrapper .slider:hover {
+    filter: brightness(1.1);
+}
+
+/* Navbar dot removal */
+.navbar-nav .nit-theme-switcher-wrapper::before,
+.navbar-nav .nit-theme-switcher-wrapper::after {
+    display: none !important;
+}

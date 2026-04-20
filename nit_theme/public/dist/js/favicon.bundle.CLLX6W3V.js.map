@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../../apps/nit_theme/nit_theme/public/js/favicon.bundle.js"],
+  "sourcesContent": ["(function () {\r\n\tconst setFavicon = () => {\r\n\t\tconst url = \"/assets/nit_theme/images/NIT/deskfavicon.png\";\r\n\r\n\t\t// Remove existing favicon links\r\n\t\tdocument\r\n\t\t\t.querySelectorAll(\"link[rel='icon'], link[rel='shortcut icon']\")\r\n\t\t\t.forEach((el) => el.remove());\r\n\r\n\t\t// Add new favicon\r\n\t\tconst link = document.createElement(\"link\");\r\n\t\tlink.rel = \"icon\";\r\n\t\tlink.href = url;\r\n\t\tdocument.head.appendChild(link);\r\n\r\n\t\tconsole.log(\"Favicon set:\", url);\r\n\t};\r\n\r\n\t// Run immediately\r\n\tsetFavicon();\r\n\r\n\t// Run again after Desk loads\r\n\tdocument.addEventListener(\"DOMContentLoaded\", setFavicon);\r\n\r\n\t// Run after route changes\r\n\tif (window.frappe?.router) {\r\n\t\tfrappe.router.on(\"change\", setFavicon);\r\n\t}\r\n})();\r\n"],
+  "mappings": "OAAC,UAAY,CAAb,IAAAA,EACC,IAAMC,EAAa,IAAM,CACxB,IAAMC,EAAM,+CAGZ,SACE,iBAAiB,6CAA6C,EAC9D,QAASC,GAAOA,EAAG,OAAO,CAAC,EAG7B,IAAMC,EAAO,SAAS,cAAc,MAAM,EAC1CA,EAAK,IAAM,OACXA,EAAK,KAAOF,EACZ,SAAS,KAAK,YAAYE,CAAI,EAE9B,QAAQ,IAAI,eAAgBF,CAAG,CAChC,EAGAD,EAAW,EAGX,SAAS,iBAAiB,mBAAoBA,CAAU,GAGpDD,EAAA,OAAO,SAAP,MAAAA,EAAe,QAClB,OAAO,OAAO,GAAG,SAAUC,CAAU,CAEvC,GAAG",
+  "names": ["_a", "setFavicon", "url", "el", "link"]
+}

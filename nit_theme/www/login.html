@@ -1,0 +1,1502 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<link rel="icon" href="/assets/nit_theme/images/logo.png" type="image/x-icon" />
+		<title>{{ _("Login") }}</title>
+		
+		<script>
+			// Immediate theme application to prevent flash of wrong theme
+			(function() {
+				const saved_theme = localStorage.getItem("nit_theme") || "orange";
+				document.documentElement.setAttribute("data-nit-theme", saved_theme);
+			})();
+		</script>
+
+		<style>
+			/* =====================================================
+			   THEME VARIABLES
+			===================================================== */
+			:root {
+				--btn-primary: #f36100;
+				--login-text-color: #f36100;
+				--login-card-bg: #fff7ed;
+				--login-bg-gradient: linear-gradient(180deg, #fff7f2 0%, #ffffff 45%, #f5f7fa 100%);
+				--login-right-gradient: linear-gradient(135deg, #fdba74, #f97316);
+				--login-hover-border: orange;
+				--orange-focus: rgba(243, 97, 0, 0.2);
+				--leader-hover-bg: #fff3eb;
+			}
+
+			[data-nit-theme="blue"] {
+				--btn-primary: #20558a;
+				--login-text-color: #20558a;
+				--login-card-bg: #f0f4f8;
+				--login-bg-gradient: linear-gradient(180deg, #f0f4f8 0%, #ffffff 45%, #eef1f7 100%);
+				--login-right-gradient: linear-gradient(135deg, #3b76ad, #20558a);
+				--login-hover-border: #20558a;
+				--orange-focus: rgba(32, 85, 138, 0.2);
+				--leader-hover-bg: #e2e8f0;
+			}
+
+			[data-nit-theme="orange"] {
+				--btn-primary: #f36100;
+				--login-text-color: #f36100;
+				--login-card-bg: #fff7ed;
+				--login-bg-gradient: linear-gradient(180deg, #fff7f2 0%, #ffffff 45%, #f5f7fa 100%);
+				--login-right-gradient: linear-gradient(135deg, #fdba74, #f97316);
+				--login-hover-border: orange;
+				--orange-focus: rgba(243, 97, 0, 0.2);
+				--leader-hover-bg: #fff3eb;
+			}
+
+			/* =====================================================
+			   GLOBAL
+			===================================================== */
+			html,
+			body {
+				height: 100%;
+				margin: 0;
+				font-family: "Noto Sans", sans-serif;
+				background: #f5f7fa;
+				color: #111827;
+
+				overflow-x: hidden; /* optional: prevents double scrollbars */
+				overflow-y: auto;
+			}
+
+			body.login-hidden {
+				visibility: hidden;
+			}
+
+			/* =====================================================
+			   LAYOUT
+			===================================================== */
+			.custom-login-wrapper {
+				display: flex;
+				min-height: calc(100vh - 120px); /* adjust based on header + announcement */
+			}
+
+			/* =====================================================
+			   LEFT PANEL (ILLUSTRATION)
+			===================================================== */
+			/*.custom-login-left {
+							flex: 1;
+							background-color: linear-gradient(
+								180deg,
+								#fff7f2 0%,
+								#ffffff 45%,
+								#f5f7fa 100%
+							);
+
+							Gradient MUST be background-image
+							background-image: linear-gradient(180deg, #fff7f2 0%, #ffffff 45%, #f5f7fa 100%);
+
+							background-image: url("/assets/nit_theme/images/login-bg-image.png");
+							background-repeat: no-repeat;
+							background-position: center 70%;
+							background-size: contain;
+							display: flex;
+							align-items: center;
+							justify-content: center;
+							padding: 5px;
+							position: relative;
+							text-align: center;
+							min-height: 80vh;
+						}
+
+						.custom-left-content {
+							display: flex;
+							flex-direction: column;
+							align-items: center;
+							background-position: top center 70%;
+							top: 0;
+							left: 0;
+							animation: fadeSlideIn 0.8s ease-out;
+						}*/
+			.custom-login-left {
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: flex-start;
+				text-align: center;
+				padding: 24px 16px;
+				/*min-height: 100vh;*/
+				position: relative;
+				overflow: hidden;
+
+				/* Background gradient */
+				background-image: var(--login-bg-gradient, linear-gradient(180deg, #fff7f2 0%, #ffffff 45%, #f5f7fa 100%));
+			}
+
+			logo-container-leftpanel {
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+			}
+
+			/* Background illustration layer */
+			.custom-login-left::after {
+				content: "";
+				position: absolute;
+				bottom: 8%;
+				left: 50%;
+				transform: translateX(-50%);
+				width: 100%;
+				height: 55%;
+				background-image: url("/assets/nit_theme/images/NIT/NitBuilding.jpeg");
+				background-repeat: no-repeat;
+				background-position: center;
+				background-size: contain;
+				opacity: 0.9;
+				pointer-events: none;
+			}
+			.custom-left-content {
+				position: relative;
+				z-index: 2;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				margin-top: 40px;
+				gap: 10px;
+			}
+
+			/* =====================================================
+			   RIGHT PANEL
+			===================================================== */
+			.custom-login-right {
+				flex: 1;
+				background: var(--login-right-gradient, linear-gradient(135deg, #fdba74, #f97316));
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				padding: 40px;
+			}
+
+			/* =====================================================
+			   LOGIN CARD
+			===================================================== */
+			.custom-login-form {
+				width: 100%;
+				max-width: 400px;
+				padding: 40px;
+				background: var(--login-card-bg, #fff7ed);
+				border: 1px solid rgba(255, 255, 255, 0.4);
+				border-radius: 8px;
+				box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+				/* animation: fadeSlideIn 0.6s ease-out; */
+				animation: fadeSlideIn 0.6s ease-out;
+				transition:
+					box-shadow 0.3s ease,
+					border-color 0.3s ease;
+			}
+			.custom-login-form:hover {
+				border-color: var(--login-hover-border, orange);
+				/*box-shadow: 0 0 12px rgba(255, 165, 0, 0.8), 0 0 24px rgba(255, 165, 0, 0.6);  glowing effect */
+				box-shadow:
+					0 0 12px rgba(255, 255, 255, 0.8),
+					0 0 24px rgba(255, 255, 250, 0.6); /* glowing effect */
+			}
+
+			.custom-login-form input[type="text"],
+			.custom-login-form input[type="password"],
+			.custom-login-form input[type="email"] {
+				height: 48px; /* increase height */
+				padding: 12px 16px; /* comfortable inner spacing */
+				font-size: 1rem; /* readable text */
+				border: 1px solid #ccc;
+				border-radius: 6px;
+				box-sizing: border-box;
+				width: 100%;
+			}
+			#greeting {
+				color: var(--login-text-color, #f36100);
+				font-weight: bold;
+				text-align: left;
+				margin-bottom: 0.9rem;
+				font-size: 1.5rem;
+			}
+			/* =====================================================
+			   LOGO & HEADINGS
+			===================================================== */
+			.custom-login-logo {
+				width: 90px;
+				margin-bottom: 10px;
+				opacity: 1;
+				animation: fadeSlideUp 0.8s ease-out forwards;
+				animation-delay: 0.2s;
+			}
+
+			.custom-login-heading-hindi {
+				font-family: "Noto Sans Devanagari", "Hind", Mangal, sans-serif;
+				font-size: 18px;
+				font-weight: 600;
+				color: var(--login-text-color, #f36100);
+				opacity: 1;
+				animation: fadeSlideUp 0.8s ease-out forwards;
+				animation-delay: 0.4s;
+				letter-spacing: 0; /* IMPORTANT */
+				margin-top: 10px;
+			}
+
+			.custom-login-heading-english {
+				font-size: 14px;
+				font-weight: 500;
+				color: #6b7280;
+				opacity: 1;
+				animation: fadeSlideUp 0.8s ease-out forwards;
+				animation-delay: 0.6s;
+			}
+
+			/* =====================================================
+			   FORM ELEMENTS
+			===================================================== */
+			.form-group {
+				margin-bottom: 20px;
+			}
+
+			.form-group label {
+				display: block;
+				font-size: 14px;
+				font-weight: 500;
+				margin-bottom: 6px;
+				color: #1f2937;
+			}
+
+			.form-control {
+				height: 1 rem;
+				width: 100%;
+				padding: 0 12px;
+				font-size: 14px;
+				border-radius: 6px;
+				border: 1px solid #d1d5db;
+				background: #f9fafb;
+				color: #111827;
+				transition:
+					border-color 0.2s ease,
+					box-shadow 0.2s ease;
+			}
+
+			.form-control::placeholder {
+				color: #9ca3af;
+			}
+
+			.form-control:focus {
+				outline: none;
+				border-color: var(--btn-primary, #ea580c);
+				box-shadow: 0 0 0 2px var(--orange-focus, rgba(243, 97, 0, 0.2));
+			}
+
+			/* =====================================================
+			   BUTTONS
+			===================================================== */
+			.btn-login,
+			.btn-reset {
+				width: 100%;
+				height: 44px;
+				background-color: var(--btn-primary, #f97316);
+
+				color: #ffffff;
+				font-size: 15px;
+				font-weight: 600;
+				border-radius: 6px;
+				border: none;
+				cursor: pointer;
+				transition:
+					background-color 0.2s ease,
+					transform 0.1s ease;
+			}
+
+			.btn-login:hover,
+			.btn-reset:hover {
+				filter: brightness(0.9);
+				/* background: linear-gradient(135deg, #EA580C, #C2410C); */
+			}
+
+			.btn-login:active,
+			.btn-reset:active {
+				transform: translateY(1px);
+			}
+
+			/* =====================================================
+			   LINKS & SUPPORT TEXT
+			===================================================== */
+			.text-muted {
+				color: #6b7280 !important;
+				cursor: pointer;
+			}
+
+			.forgot-password {
+				margin: 0.5rem 0 1rem;
+				text-align: right;
+				font-size: 13px;
+				color: #374151;
+			}
+
+			.forgot-password:hover {
+				text-decoration: underline;
+				color: var(--login-text-color, #f36100);
+			}
+
+			.support-message {
+				margin-top: 0.75rem;
+				font-size: 13px;
+				color: #6b7280;
+				text-align: center;
+			}
+
+			#support-url {
+				color: var(--login-text-color, #f36100);
+				text-decoration: underline;
+			}
+
+			/* =====================================================
+			   ERROR MESSAGE
+			===================================================== */
+			/* .error-message {
+							width: 50%;
+							background-color: #dc2626;
+							color: #ffffff;
+							padding: 12px 16px;
+							font-size: 14px;
+							text-align: center;
+							z-index: 9999;
+							animation: fadeDown 0.3s ease-out;
+						} */
+
+			.error-message {
+				width: 25%;
+				background-color: #dc2626; /* Error Red */
+				color: #ffffff;
+				padding: 12px 16px;
+				font-size: 14px;
+				text-align: center;
+				border-radius: 6px;
+				box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+				position: fixed;
+				top: 5rem;
+				left: 65%;
+				transform: translateX(-50%);
+				z-index: 9999;
+
+				opacity: 0;
+				pointer-events: none;
+			}
+
+			/* Show state */
+			.error-message.show {
+				animation: fadeDown 0.35s ease-out forwards;
+				pointer-events: auto;
+			}
+
+			/* Hide state */
+			.error-message.hide {
+				pointer-events: auto;
+				/*! animation: fadeUp 0.3s ease-in forwards;*/
+			}
+
+			/* Animation */
+			@keyframes fadeDown {
+				from {
+					opacity: 0;
+					transform: translate(-50%, -12px);
+				}
+				to {
+					opacity: 1;
+					transform: translate(-50%, 0);
+				}
+			}
+
+			@keyframes fadeUp {
+				from {
+					opacity: 1;
+					transform: translate(-50%, 0);
+				}
+				to {
+					opacity: 0;
+					transform: translate(-50%, -12px);
+				}
+			}
+
+			/* Mobile */
+			@media (max-width: 576px) {
+				.error-message {
+					width: calc(100% - 32px);
+					left: 50%;
+					top: 72px;
+					font-size: 13px;
+					padding: 10px 14px;
+				}
+			}
+
+			/* =====================================================
+			   SCROLLING NOTICE (GOV STYLE)
+			===================================================== */
+			.scrolling-message {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				background: #f9fafb;
+				border-bottom: 1px solid #e5e7eb;
+				color: #374151;
+				padding: 8px 0;
+				overflow: hidden;
+				white-space: nowrap;
+				font-size: 14px;
+				font-weight: 500;
+				z-index: 9000;
+			}
+
+			.scrolling-message p {
+				display: inline-block;
+				padding-left: 100%;
+				animation: scroll-left 28s linear infinite;
+			}
+
+			.scrolling-message:hover p {
+				animation-play-state: paused;
+			}
+
+			/* =====================================================
+			   ANIMATIONS (SUBTLE & GOV SAFE)
+			===================================================== */
+			@keyframes fadeSlideIn {
+				from {
+					opacity: 0;
+					transform: translateY(8px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+
+			@keyframes fadeDown {
+				from {
+					opacity: 0;
+					transform: translateY(-6px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+
+			@keyframes scroll-left {
+				from {
+					transform: translateX(0);
+				}
+				to {
+					transform: translateX(-100%);
+				}
+			}
+
+			/* =====================================================
+			   RESPONSIVE (MOBILE)
+			===================================================== */
+			.desktop-only {
+				display: block;
+			}
+
+			.mobile-only {
+				display: none;
+			}
+			/* Extra small devices */
+			@media (max-width: 480px) {
+				.custom-login-left::after {
+					height: 30%;
+				}
+			}
+
+			@media (max-width: 768px) {
+				.desktop-only {
+					display: none !important;
+				}
+
+				.mobile-only {
+					display: block !important;
+				}
+
+				.custom-login-left {
+					padding: 16px 12px 120px;
+				}
+
+				.custom-left-content {
+					margin-top: 12px;
+					gap: 6px;
+				}
+				.custom-login-logo {
+					width: 70px;
+				}
+
+				.custom-login-heading-hindi {
+					font-size: 16px;
+				}
+
+				.custom-login-heading-english {
+					font-size: 13px;
+				}
+
+				.custom-login-left::after {
+					height: 35%;
+					bottom: 0;
+					opacity: 0.6;
+				}
+
+				.custom-login-right {
+					padding: 16px;
+					justify-content: flex-start;
+				}
+
+				.scrolling-message {
+					position: fixed;
+					top: 0;
+					z-index: 9999;
+				}
+
+				.scrolling-message p {
+					animation-duration: 40s;
+				}
+
+				.custom-login-form {
+					max-width: 100%;
+					padding: 24px 20px;
+					box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+				}
+				.custom-login-form input[type="text"],
+				.custom-login-form input[type="password"] {
+					height: 44px;
+					font-size: 15px;
+				}
+
+				.btn-login,
+				.btn-reset {
+					height: 44px;
+					font-size: 15px;
+				}
+			}
+
+			/* ===============================
+			   GOVERNMENT ERP TOP HEADER
+			   =============================== */
+
+			.gov-top-header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 10px 24px;
+				background: #f9fafb; /*  #ffffff;*/
+				border-bottom: 3px solid var(--btn-primary, #f36100);
+				font-family: "Inter", "Segoe UI", sans-serif;
+			}
+
+			/* LEFT SECTION */
+			.gov-header-left {
+				display: flex;
+				align-items: center; /* left aligned */
+				flex-direction: column; /* stack vertically */
+				gap: 1px;
+			}
+			/* Logos stay in one row */
+			.gov-logo-row {
+				display: flex;
+				align-items: center;
+				gap: 2px;
+			}
+
+			.gov-logo {
+				height: 56px;
+				width: auto;
+			}
+			.form-gov-logo-container {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				margin-bottom: 16px;
+			}
+			.form-gov-logo-container img {
+				height: 2rem;
+				width: auto;
+			}
+
+			/* TITLE TEXT */
+			.gov-header-text {
+				line-height: 1.2;
+			}
+
+			.gov-title {
+				font-size: 12px;
+				font-weight: 700;
+				color: #1e3a8a; /* #1f2937;*/
+			}
+
+			.gov-title-highlight {
+				color: var(--btn-primary, #f36100);
+				margin-right: 4px;
+			}
+
+			.gov-subtitle {
+				font-size: 12px;
+				color: #6b7280;
+				margin-top: 2px;
+			}
+
+			/* RIGHT SECTION */
+			.gov-header-right {
+				display: flex;
+				align-items: center;
+				gap: 20px;
+			}
+
+			/* LEADER CARD */
+			.gov-leader {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				padding: 6px 10px;
+				border-radius: 6px;
+				transition: background 0.2s ease;
+			}
+
+			.gov-leader:hover {
+				background: var(--leader-hover-bg, #fff3eb);
+			}
+
+			.gov-leader img {
+				width: 36px;
+				height: 36px;
+				border-radius: 50%;
+				border: 2px solid var(--btn-primary, #f36100);
+			}
+
+			/* LEADER TEXT */
+			.gov-role {
+				font-size: 11px;
+				font-weight: 600;
+				color: var(--btn-primary, #f36100);
+				text-transform: uppercase;
+			}
+
+			.gov-name {
+				font-size: 13px;
+				font-weight: 600;
+				color: #1f2937;
+			}
+
+			/* RESPONSIVE */
+			@media (max-width: 1024px) {
+				.gov-header-right {
+					gap: 12px;
+				}
+
+				.gov-name {
+					font-size: 12px;
+				}
+			}
+
+			@media (max-width: 768px) {
+				.gov-top-header {
+					flex-direction: column;
+					gap: 10px;
+				}
+
+				.gov-header-right {
+					flex-wrap: wrap;
+					justify-content: center;
+				}
+			}
+
+			/* ===============================
+			   ANNOUNCEMENT MARQUEE
+			   =============================== */
+
+			.announcement-bar {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+
+				background: #ffffff;
+				border-bottom: 1px solid #e5e7eb;
+				font-family: "Inter", "Segoe UI", sans-serif;
+				overflow: hidden;
+				position: relative;
+			}
+
+			/* Label */
+			.announcement-label {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				background: var(--btn-primary, #f36100);
+				color: #ffffff;
+				font-size: 12px;
+				font-weight: 600;
+				padding: 4px 10px;
+				border-radius: 4px;
+				white-space: nowrap;
+			}
+
+			.announcement-label .dot {
+				width: 6px;
+				height: 6px;
+				background: #ffffff;
+				border-radius: 50%;
+			}
+
+			/* Wrapper */
+			.announcement-wrapper {
+				position: relative;
+				flex: 1;
+				overflow: hidden;
+			}
+
+			/* Marquee */
+			.announcement-marquee {
+				display: flex;
+				width: max-content;
+				animation: marquee-left 18s linear infinite;
+			}
+
+			/* Pause on hover */
+			.announcement-wrapper:hover .announcement-marquee {
+				animation-play-state: paused;
+			}
+
+			/* Content */
+			.announcement-content {
+				display: flex;
+				align-items: center;
+				gap: 40px;
+				padding-right: 40px;
+			}
+
+			.announcement-content a {
+				font-size: 13px;
+				font-weight: 500;
+				color: #1f2937;
+				text-decoration: none;
+				white-space: nowrap;
+			}
+
+			.announcement-content a:hover {
+				color: var(--btn-primary, #f36100);
+				text-decoration: underline;
+			}
+
+			/* Animation */
+			@keyframes marquee-left {
+				from {
+					transform: translateX(0);
+				}
+				to {
+					transform: translateX(-50%);
+				}
+			}
+
+			/* Responsive */
+			@media (max-width: 768px) {
+				.announcement-content {
+					gap: 24px;
+				}
+
+				.announcement-content a {
+					font-size: 12px;
+				}
+			}
+			@media (max-width: 560px) {
+				.announcement-content {
+					gap: 20px;
+				}
+
+				.announcement-content a {
+					font-size: 8px;
+				}
+			}
+			/* Animation for Letter Text*/
+			.type-text {
+				display: inline-block;
+				white-space: normal;
+				text-align: center;
+			}
+
+			/* Government-style reveal */
+			.type-text span {
+				display: inline-block;
+				opacity: 0;
+				transform: translateY(4px);
+				animation: govTextReveal 0.4s ease-out forwards;
+				will-change: opacity, transform;
+				white-space: pre; /* preserve spaces exactly as added */
+				margin-right: 0.25em; /* adds spacing between spans */
+			}
+
+			@keyframes govTextReveal {
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.type-text span {
+					animation: none;
+					opacity: 1;
+					transform: none;
+				}
+			}
+
+			/* ---------------------------------
+			   ANNOUNCEMENT BAR
+			--------------------------------- */
+			@media (max-width: 768px) {
+				.announcement-label {
+					font-size: 11px;
+					padding: 3px 8px;
+				}
+
+				.announcement-content a {
+					font-size: 11px;
+				}
+			}
+
+			/* ---------------------------------
+			   REDUCE MOTION ON MOBILE
+			--------------------------------- */
+			@media (max-width: 768px) {
+				.custom-login-form,
+				.custom-left-content,
+				.type-text span {
+					animation-duration: 0.3s;
+				}
+			}
+			/* Mobile Friendly CSS */
+			/* =====================================================
+    MOBILE FIXES ONLY (DO NOT AFFECT DESKTOP)
+   ===================================================== */
+
+			@media (max-width: 768px) {
+				/* ===== Overall layout ===== */
+				html,
+				body {
+					overflow-x: hidden;
+				}
+
+				.custom-login-wrapper {
+					flex-direction: column;
+					min-height: auto;
+				}
+
+				/* ===== Left section (branding) ===== */
+				.custom-login-left {
+					width: 100%;
+					min-height: auto;
+					padding: 16px 12px 80px;
+				}
+
+				.custom-login-left::after {
+					position: absolute;
+					bottom: 0;
+					height: 28%;
+					opacity: 0.35;
+				}
+
+				.custom-left-content {
+					margin-top: 8px;
+					gap: 6px;
+				}
+
+				.custom-login-logo {
+					width: 64px;
+					margin-bottom: 6px;
+				}
+
+				.custom-login-heading-hindi {
+					font-size: 15px;
+					line-height: 1.3;
+				}
+
+				.custom-login-heading-english {
+					font-size: 12px;
+					line-height: 1.3;
+					color: #112a46;
+				}
+
+				/* ===== Right section (orange area) ===== */
+				.custom-login-right {
+					display: flex;
+					justify-content: center; /* vertical center */
+					align-items: center; /* horizontal center */
+					min-height: calc(100vh - 220px);
+					padding: 20px 12px;
+					box-sizing: border-box;
+				}
+
+				/* ===== Login card ===== */
+				.custom-login-form {
+					width: 100%;
+					max-width: 80%;
+					padding: 20px 18px;
+					border-radius: 8px;
+					box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+					margin: 0 auto;
+				}
+
+				/* ===== Inputs ===== */
+				.custom-login-form input[type="text"],
+				.custom-login-form input[type="password"] {
+					height: 44px;
+					font-size: 15px;
+				}
+
+				.form-group label {
+					font-size: 13px;
+				}
+
+				/* ===== Buttons ===== */
+				.btn-login,
+				.btn-reset {
+					height: 44px;
+					font-size: 15px;
+					border-radius: 6px;
+				}
+
+				/* ===== Forgot password ===== */
+				.forgot-password {
+					font-size: 12px;
+					margin-bottom: 12px;
+				}
+
+				/* ===== Support text ===== */
+				.support-message {
+					font-size: 12px;
+					line-height: 1.4;
+				}
+
+				/* ===== Government header ===== */
+				/* Overall header container */
+				.gov-top-header {
+					padding: 10px 12px 8px;
+					gap: 8px;
+					align-items: center;
+					border-bottom-width: 2px;
+				}
+
+				/* Left section: logo + title */
+				.gov-header-left {
+					flex-direction: column;
+					align-items: center;
+					gap: 6px;
+					text-align: center;
+				}
+
+				.gov-logo {
+					height: 42px;
+					align-items: start;
+				}
+				.gov-title-highlight {
+					display: none;
+				}
+
+				.gov-header-text {
+					line-height: 1.3;
+					text-align: left; /* ← key fix */
+					width: 100%;
+				}
+
+				.gov-title {
+					font-size: 12px;
+					font-weight: 700;
+					text-align: center;
+				}
+
+				.gov-subtitle {
+					font-size: 11px;
+					margin-top: 2px;
+					text-align: left;
+				}
+
+				/* Right section: leaders */
+				.gov-header-right {
+					width: 100%;
+					justify-content: center;
+					gap: 10px;
+					margin-top: 6px;
+				}
+
+				.gov-leader {
+					flex-direction: row;
+					gap: 4px;
+					padding: 4px 6px;
+					min-width: 90px;
+				}
+
+				.gov-leader img {
+					width: 34px;
+					height: 34px;
+				}
+
+				.gov-role {
+					font-size: 9px;
+					line-height: 1.1;
+				}
+
+				.gov-name {
+					font-size: 11px;
+					line-height: 1.2;
+					text-align: center;
+				}
+
+				/* ===== Announcement bar ===== */
+				.announcement-bar {
+					padding: 4px 8px;
+				}
+
+				.announcement-label {
+					font-size: 10px;
+					padding: 3px 6px;
+				}
+
+				.announcement-content a {
+					font-size: 11px;
+				}
+
+				/* ===== Error message ===== */
+				.error-message {
+					width: calc(100% - 24px);
+					left: 50%;
+					top: 70px;
+					font-size: 13px;
+					padding: 10px 12px;
+				}
+			}
+
+			/* Extra small devices */
+			@media (max-width: 480px) {
+				.custom-login-left::after {
+					height: 22%;
+				}
+
+				.custom-login-form {
+					padding: 18px 16px;
+				}
+
+				.custom-login-heading-hindi {
+					font-size: 14px;
+				}
+
+				.custom-login-heading-english {
+					font-size: 11px;
+					color: #112a46;
+				}
+			}
+			/* End Mobile Friendly CSS*/
+		</style>
+	</head>
+
+	<body>
+		<!-- ERP Header !-->
+		<div class="gov-top-header">
+			<div class="gov-header-left">
+				<div class="gov-logo-row">
+					<img
+						src="/assets/nit_theme/images/NIT/nit_logo.png"
+						alt="NIT Logo"
+						class="gov-logo"
+					/>
+					<img
+						src="/assets/nit_theme/images/NIT/headernmrdalogo.png"
+						alt="NIT Logo"
+						class="gov-logo"
+					/>
+				</div>
+				<div class="gov-header-text">
+					<div class="gov-title">
+						<!-- <span class="gov-title-highlight">NIT</span> -->
+						Government of Maharashtra
+					</div>
+					<!-- <div class="gov-subtitle">
+						Local Planning Authority · Urban Development Department of GoM
+					</div> -->
+				</div>
+			</div>
+
+			<div class="gov-header-right">
+				<div class="gov-leader">
+					<img src="/assets/nit_theme/images/NIT/devendra.png" alt="CM" />
+					<div>
+						<div class="gov-role">Hon. CM</div>
+						<div class="gov-name">Shri Devendra Fadnavis</div>
+					</div>
+				</div>
+
+				<div class="gov-leader">
+					<img src="/assets/nit_theme/images/NIT/eknath.png" alt="Dy CM" />
+					<div>
+						<div class="gov-role">Hon. Dy. CM</div>
+						<div class="gov-name">Shri Eknath Shinde</div>
+					</div>
+				</div>
+
+				<div class="gov-leader">
+					<img src="/assets/nit_theme/images/NIT/sunetra_pawar.png" alt="Dy CM" />
+					<div>
+						<div class="gov-role">Hon. Dy. CM</div>
+						<div class="gov-name">Smt Sunetra Ajit Pawar</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!--
+		<div class="scrolling-message mobile-only">
+			<p>
+				To enhance the security of your login account, NIT & NMRDA will soon shift to a
+				Password + OTP (One-Time Password) based login system. Please ensure that your
+				active mobile number is updated with us to receive OTPs in the future. <br />
+				आपके लॉगिन खाते की सुरक्षा बढ़ाने के लिए, एनआईटी एवं एनएमआरडीए शीघ्र ही पासवर्ड +
+				OTP (वन-टाइम पासवर्ड) आधारित लॉगिन प्रणाली पर स्विच करने जा रहा है। कृपया सुनिश्चित
+				करें कि भविष्य में OTP प्राप्त करने के लिए आपका सक्रिय मोबाइल नंबर हमारे पास अपडेट
+				हो।
+			</p>
+		</div>
+		-->
+		<div class="scrolling-message announcement-bar desktop-only">
+			<span class="announcement-label">
+				<span class="dot"></span>
+				Announcements
+			</span>
+
+			<div class="announcement-wrapper">
+				<div class="announcement-marquee">
+					<div class="announcement-content">
+						<a href="https://nit-website.jedix.co/" target="_blank">
+							Welcome to Nagpur Improvement Trust
+						</a>
+
+						<a href="https://nitnagpur.org" target="_blank">
+							Naveen Nagpur Project Announced!
+						</a>
+
+						<a href="https://nit-website.jedix.co/housing" target="_blank">
+							ई - लिलाव : नागपूर सुधार प्रन्यासच्या पूर्व, पश्चिम, उत्तर, दक्षिण
+							विभागाअंतर्गत भूखंडाकरिता ऑनलाईन अर्ज. अधिक माहिती करीता येथे क्लिक करा
+						</a>
+					</div>
+
+					<!-- Duplicate for seamless scroll -->
+					<div class="announcement-content">
+						<a href="https://nit-website.jedix.co/" target="_blank">
+							Welcome to Nagpur Improvement Trust
+						</a>
+
+						<a href="https://nitnagpur.org" target="_blank">
+							Naveen Nagpur Project Announced!
+						</a>
+
+						<a href="https://nit-website.jedix.co/housing" target="_blank">
+							ई - लिलाव : नागपूर सुधार प्रन्यासच्या पूर्व, पश्चिम, उत्तर, दक्षिण
+							विभागाअंतर्गत भूखंडाकरिता ऑनलाईन अर्ज. अधिक माहिती करीता येथे क्लिक करा
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="custom-login-wrapper">
+			<div class="custom-login-left">
+				<!--<div class="scrolling-message desktop-only">
+					<p>
+						To enhance the security of your login account, NIT & NMRDA will soon shift
+						to a Password + OTP (One-Time Password) based login system. Please ensure
+						that your active mobile number is updated with us to receive OTPs in the
+						future. <br />
+						आपके लॉगिन खाते की सुरक्षा बढ़ाने के लिए, एनआईटी एवं एनएमआरडीए शीघ्र ही
+						पासवर्ड + OTP (वन-टाइम पासवर्ड) आधारित लॉगिन प्रणाली पर स्विच करने जा रहा
+						है। कृपया सुनिश्चित करें कि भविष्य में OTP प्राप्त करने के लिए आपका सक्रिय
+						मोबाइल नंबर हमारे पास अपडेट हो।
+					</p>
+				</div>
+			-->
+
+				<div class="custom-left-content">
+					<!-- nit_theme/nit_theme/public/images/NITimages.webp -->
+					<div class="logo-container-leftpanel">
+						<!-- <img
+						src="/assets/nit_theme/images/NIT/nit_logo.png"
+						alt="Logo"
+						class="custom-login-logo"
+					/> -->
+						<!-- <img
+						src="/assets/nit_theme/images/NIT/nmrdalogo.png"
+						alt="Logo"
+						class="custom-login-logo"
+					/> -->
+					</div>
+					<div class="custom-login-heading-hindi type-text" data-lang="mr">
+						नागपूर सुधार प्रन्यास & नागपूर महानगर प्रदेश विकास प्राधिकरण, महाराष्ट्र
+						सरकार
+					</div>
+					<div class="custom-login-heading-english type-text" data-lang="en">
+						NIT & NMRDA, Government of Maharashtra
+					</div>
+				</div>
+			</div>
+
+			<div class="custom-login-right">
+				<form class="custom-login-form" role="form" method="POST" id="custom-login-form">
+					<div class="form-gov-logo-container">
+						<!-- <img src="/assets/nit_theme/images/NIT/nit_logo.png" alt="NIT Logo" />
+						<img src="/assets/nit_theme/images/NIT/nmrdalogo.png" alt="NMRDA Logo" /> -->
+						<div class="login-message">
+							<p id="greeting">{{ _("LOGIN") }}</p>
+						</div>
+					</div>
+					<!-- <div class="login-message">
+						<p id="greeting">{{ _("Login") }}</p>
+					</div> -->
+
+					<div class="form-group" id="login-field-container">
+						<label for="login_email">{{ _("Username") }}</label>
+						<input
+							type="text"
+							id="login_email"
+							name="usr"
+							placeholder="{{ _('Enter your username') }}"
+							class="form-control"
+							autocomplete="username"
+							required
+						/>
+					</div>
+
+					<div class="form-group">
+						<label for="login_password" id="login-password">{{ _("Password") }}</label>
+						<input
+							type="password"
+							id="login_password"
+							name="pwd"
+							class="form-control"
+							placeholder="{{ _('Enter your password') }}"
+							autocomplete="current-password"
+							required
+						/>
+					</div>
+					<div class="forgot-password text-right">
+						<a id="forgot-link">{{ _("Forgot Password?") }}</a>
+					</div>
+
+					<button type="submit" class="btn-login">{{ _("Verify & Login") }}</button>
+
+					<div class="support-message" id="support-message">
+						{{ _("For support reach out to us:") }}
+						<a href="https://www.nitnagpur.org" id="support-url">Here</a>
+					</div>
+					<div class="error-message" id="error-msg"></div>
+				</form>
+
+				<form class="custom-login-form" style="display: none" id="forgot-password-form">
+					<p id="reset-pass-text">{{ _("Reset Password") }}</p>
+
+					<div class="form-group">
+						<label for="reset_email">{{ _("Enter your email") }}</label>
+						<input
+							type="email"
+							id="reset_email"
+							class="form-control"
+							placeholder="{{ _('Your registered email') }}"
+							required
+						/>
+					</div>
+
+					<button type="button" class="btn-reset" id="reset-button">
+						{{ _("Send Reset Link") }}
+					</button>
+					<div id="back">
+						<a id="back-to-login" class="text-muted"
+							>{{ _("Back to") }} <span id="support-url">{{_("Login")}}</span></a
+						>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<script>
+			document
+				.getElementById("custom-login-form")
+				.addEventListener("submit", async function (e) {
+					e.preventDefault();
+					const username = document.getElementById("login_email").value;
+					const password = document.getElementById("login_password").value;
+					const errorBox = document.getElementById("error-msg");
+					errorBox.style.display = "none";
+					errorBox.textContent = "";
+
+					const loginBtn = this.querySelector(".btn-login");
+					loginBtn.disabled = true;
+					loginBtn.textContent = "Logging in....";
+
+					try {
+						const response = await fetch("/api/method/login", {
+							method: "POST",
+							headers: { "Content-Type": "application/json" },
+							body: JSON.stringify({ usr: username, pwd: password }),
+						});
+
+						const data = await response.json();
+
+						if (response.ok && data.message === "Logged In") {
+							const bootInfo = await fetch(
+								"/api/method/frappe.desk.utils.get_bootinfo",
+							).then((res) => res.json());
+							const homePage = bootInfo.message?.home_page || "/app";
+							window.location.replace(
+								homePage.startsWith("/app") ? homePage : "/app" + homePage,
+							);
+						} else {
+							/*errorBox.innerHTML =
+								data.message || "Invalid credentials. Please try again.";
+							errorBox.style.display = "block";
+							// setTimeout(() => {
+							// 	errorBox.style.display = "none";
+							// }, 5000);
+							*/
+							showError("Invalid credentials. Please try again.");
+
+							loginBtn.disabled = false;
+							loginBtn.textContent = "Verify & Login";
+						}
+					} catch (err) {
+						// errorBox.innerHTML =
+						// 	err.message || "Invalid credentials. Please try again.";
+						// errorBox.style.display = "block";
+						// setTimeout(() => {
+						// 	errorBox.style.display = "none";
+						// }, 5000);
+
+						showError("Invalid credentials. Please try again.");
+
+						loginBtn.disabled = false;
+						loginBtn.textContent = "Verify & Login";
+					}
+				});
+
+			document.getElementById("forgot-link").onclick = () => {
+				document.getElementById("custom-login-form").style.display = "none";
+				document.getElementById("forgot-password-form").style.display = "block";
+			};
+
+			document.getElementById("back-to-login").onclick = () => {
+				document.getElementById("forgot-password-form").style.display = "none";
+				document.getElementById("reset-button").textContent = "{{ _('Send Reset Link') }}";
+				document.getElementById("custom-login-form").style.display = "block";
+			};
+
+			document.getElementById("reset-button").onclick = async () => {
+				const email = document.getElementById("reset_email").value;
+				const button = document.getElementById("reset-button");
+				const supportMessage = document.getElementById("support-message");
+
+				button.textContent = "{{ _('Processing...') }}";
+
+				supportMessage.style.display = "none";
+
+				try {
+					const res = await fetch(
+						"/api/method/frappe.core.doctype.user.user.reset_password",
+						{
+							method: "POST",
+							headers: { "Content-Type": "application/json" },
+							body: JSON.stringify({ user: email }),
+						},
+					);
+
+					const result = await res.json();
+
+					if (res.status === 200) {
+						button.textContent = "{{ _('Reset Email Sent') }}";
+					} else if (res.status === 404) {
+						button.textContent = "{{ _('User Not Found') }}";
+						supportMessage.style.display = "block";
+					} else {
+						button.textContent = "{{ _('Unexpected Error') }}";
+						supportMessage.style.display = "block";
+					}
+				} catch (err) {
+					button.textContent = "{{ _('Something went wrong') }}";
+					supportMessage.style.display = "block";
+				}
+			};
+
+			function showError(message) {
+				const errorBox = document.getElementById("error-msg");
+
+				errorBox.innerText = message;
+				errorBox.style.display = "block";
+				errorBox.classList.remove("hide");
+				errorBox.classList.add("show");
+
+				setTimeout(() => {
+					errorBox.classList.remove("show");
+					errorBox.classList.add("hide");
+				}, 4000);
+			}
+
+			// Letter Animation Code
+
+			(function () {
+				function runGovTextAnimation() {
+					document.querySelectorAll(".type-text").forEach((el, blockIndex) => {
+						let text = el.textContent.trim();
+						if (!text) return;
+
+						const lang = el.dataset.lang;
+
+						// Normalize text for Marathi/Hindi
+						if (lang === "mr" || lang === "hi") {
+							text = text
+								.replace(/\u00A0/g, " ")
+								.replace(/\s+/g, " ")
+								.trim();
+						}
+
+						el.textContent = "";
+
+						const units =
+							lang === "mr" || lang === "hi"
+								? text.split(/\s+/) // robust split
+								: Array.from(text);
+
+						units.forEach((unit, i) => {
+							const span = document.createElement("span");
+							span.textContent =
+								lang === "mr" || lang === "hi"
+									? unit + " "
+									: unit === " "
+										? "\u00A0"
+										: unit;
+
+							span.style.animationDelay = i * 0.08 + blockIndex * 0.4 + "s";
+							el.appendChild(span);
+						});
+					});
+				}
+
+				if (document.readyState === "loading") {
+					document.addEventListener("DOMContentLoaded", runGovTextAnimation);
+				} else {
+					runGovTextAnimation();
+				}
+			})();
+		</script>
+	</body>
+</html>

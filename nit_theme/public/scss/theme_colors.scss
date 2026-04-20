@@ -1,0 +1,158 @@
+[data-nit-theme="blue"] {
+	/* Core Variables - Using Blue #20558a */
+	--base-color: #20558a;
+	--btn-primary: #20558a;
+	--btn-primary-hover: #1a4570;
+	--btn-primary-active: #15385c;
+	--secondary-color: #3b76ad;
+	
+	--orange-50: #f0f4f8;          /* Light blue-gray */
+	--orange-100: #d2e0ed;         /* Distinct Light Blue */
+	--orange-border: #a4bed6;
+	--orange-focus: rgba(32, 85, 138, 0.25);
+	
+	--workspace-menu-color: #20558a;
+	--workspace-menu-hover: #1a4570;
+	--workspace-menu-active: #15385c;
+	
+	--side-section-background-color: #20558a;
+	--sidebar-hover-color: #1a4570;
+	--sidebar-selected-color: #15385c;
+	--base-sidebar-color: #20558a;
+	
+	--tabs-border-color: #20558a;
+	--heading-color: #20558a;
+	--scrollbar-color: #20558a;
+	--primary: #20558a;
+	--primary-color: #20558a;
+	--brand-color: #20558a;
+	--sidebar-indicator: #20558a;
+	--sidebar-glow: rgba(33, 150, 243, 0.5);
+
+	/* 
+       WORKSPACE BLOCK HOVER FIX
+       Overrides the orange glow on block hover with blue
+    */
+	.ce-block:not(:has(.ce-header)):not(:has(.spacer)) .ce-block__content:hover {
+		box-shadow: 0 0 0 1px rgba(32, 85, 138, 0.25), 
+					0 6px 18px rgba(32, 85, 138, 0.35), 
+					0 0 12px rgba(32, 85, 138, 0.45) !important;
+	}
+
+	/* 
+       LIST ROW HOVER FIX
+    */
+	.frappe-list .list-row-container:hover .list-row,
+	.list-row-container:hover,
+	.list-row:hover {
+		background-color: var(--orange-100) !important;
+	}
+
+	/* Specific Overrides */
+
+	.frappe-control[data-fieldtype="Attach"] button.btn-attach {
+		background-color: var(--base-color) !important;
+		border-color: var(--base-color) !important;
+	}
+
+	.frappe-control[data-fieldtype="Attach"] button.btn-attach:hover {
+		background-color: var(--btn-primary-hover) !important;
+		border-color: var(--btn-primary-hover) !important;
+	}
+
+	.frappe-control[data-fieldtype="Attach"] button.btn-attach:focus,
+	.frappe-control[data-fieldtype="Attach"] button.btn-attach:active {
+		background-color: var(--btn-primary-active) !important;
+		border-color: var(--btn-primary-active) !important;
+		box-shadow: 0 0 0 2px rgba(32, 85, 138, 0.25) !important;
+	}
+
+	.page-icon-group .btn,
+	.menu-btn-group .btn {
+		color: var(--base-color) !important;
+	}
+
+	.widget .widget-body .link-item:not(.disabled):hover {
+		background-color: var(--secondary-color) !important;
+	}
+
+	.sidebar-toggle-btn .icon {
+		stroke: var(--base-color) !important;
+	}
+
+	.section-head {
+		color: var(--base-color) !important;
+	}
+
+    .row .col-md-4 .es-icon {
+		stroke: var(--base-color) !important;
+	}
+
+	.indicator-pill.orange {
+		--indicator-dot: var(--base-color);
+		background-color: var(--orange-100);
+		color: var(--base-color);
+	}
+}
+
+[data-nit-theme="orange"] {
+	/* Core Variables - Using Orange #f36100 */
+	--base-color: #f36100;
+	--btn-primary: #f36100;
+	--btn-primary-hover: #e55500;
+	--btn-primary-active: #cc4c00;
+	--secondary-color: #ff8a3d;
+	
+	--orange-50: #fff4ed;
+	--orange-100: #ffe6d5;
+	--orange-border: #fdba8c;
+	--orange-focus: rgba(243, 97, 0, 0.25);
+	
+	--workspace-menu-color: #f36100;
+	--workspace-menu-hover: #e55500;
+	--workspace-menu-active: #cc4c00;
+	
+	--side-section-background-color: #f36100;
+	--sidebar-hover-color: #f36100;
+	--sidebar-selected-color: #a34900;
+	--base-sidebar-color: #F97316;
+	
+	--tabs-border-color: #fa5508;
+	--heading-color: #f36100;
+	--scrollbar-color: #f36100;
+	--primary: #f36100;
+	--primary-color: #f36100;
+	--brand-color: #f36100;
+	--sidebar-indicator: #f36100;
+	--sidebar-glow: rgba(243, 97, 0, 0.5);
+
+	/* 
+       WORKSPACE BLOCK HOVER FIX
+    */
+	.ce-block:not(:has(.ce-header)):not(:has(.spacer)) .ce-block__content:hover {
+		box-shadow: 0 0 0 1px rgba(243, 97, 0, 0.25), 
+					0 6px 18px rgba(243, 97, 0, 0.35), 
+					0 0 12px rgba(243, 97, 0, 0.45) !important;
+	}
+
+	/* Specific Overrides */
+
+	.frappe-control[data-fieldtype="Attach"] button.btn-attach {
+		background-color: var(--base-color) !important;
+		border-color: var(--base-color) !important;
+	}
+
+	.page-icon-group .btn,
+	.menu-btn-group .btn {
+		color: var(--base-color) !important;
+	}
+
+	.sidebar-toggle-btn .icon {
+		stroke: var(--base-color) !important;
+	}
+
+	.section-head {
+		color: var(--base-color) !important;
+	}
+}
+

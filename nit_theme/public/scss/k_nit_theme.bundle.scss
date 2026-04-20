@@ -1,0 +1,264 @@
+/* Flex container for label and icon */
+.custom-label-container {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	/* Two columns: one for the label, one for the icon */
+	align-items: center;
+	gap: 10px;
+	/* Space between columns */
+}
+
+/* Icon container styling */
+.custom-label-wrapper {
+	display: flex;
+	align-items: center;
+	position: relative;
+	/* Positioning context for tooltip */
+	cursor: pointer;
+	/* Pointer cursor on hover */
+}
+
+/* Tooltip styling */
+.custom-label-wrapper .tooltiptext {
+	visibility: hidden;
+	width: 150px;
+	/* Adjust width as needed */
+	background-color: black;
+	color: #fff;
+	text-align: center;
+	border-radius: 5px;
+	padding: 5px;
+	position: absolute;
+	z-index: 1;
+	opacity: 0;
+	transition: opacity 0.3s, visibility 0.3s;
+	right: 100%;
+	/* Position tooltip to the left of the container */
+	margin-right: 10px;
+	/* Space between tooltip and icon */
+}
+
+/* Tooltip show on hover, focus, and click */
+.custom-label-wrapper:hover .tooltiptext,
+.custom-label-wrapper:focus .tooltiptext,
+.custom-label-wrapper:active .tooltiptext {
+	visibility: visible;
+	opacity: 1;
+}
+
+/* Style for tooltip icon */
+.custom-label-wrapper .tooltip-icon {
+	width: 14px;
+	/* Set width */
+	height: 14px;
+	/* Set height */
+	cursor: pointer;
+	/* Pointer cursor on hover */
+}
+
+// /* Ensure .help-box appears when needed */
+// .help-box.small.text-muted {
+//     display: none;
+// }
+
+/* ===============================
+   Frappe Desk Card Glow Effect
+   =============================== */
+
+/* ======================================
+   FIX CARD HORIZONTAL CUT & STICKING
+   ====================================== */
+
+/* Restore grid gutter */
+.layout-main-section .row {
+	margin-left: -16px;
+	margin-right: -16px;
+}
+
+.ce-block {
+	padding-left: 16px;
+	padding-right: 16px;
+	margin-bottom: 28px;
+}
+
+/* Space between cards */
+.ce-block {
+	margin-bottom: 24px; /* vertical spacing */
+	padding-left: 12px; /* horizontal spacing */
+	padding-right: 12px;
+}
+/* Card content stays clean */
+.ce-block:not(:has(.ce-header)) .ce-block__content {
+	position: relative;
+	z-index: 1;
+	background: #fff;
+	border-radius: 4px;
+}
+
+@media (min-width: 992px) {
+	.ce-block {
+		margin-bottom: 32px;
+	}
+}
+
+[data-route="home"] .ce-block,
+[data-route="home"] .ce-block:not(:has(.ce-header)):not(:has(.spacer)) .ce-block__content {
+	overflow: visible !important;
+}
+/* Card base style (NO header, NO spacer) */
+.ce-block:not(:has(.ce-header)):not(:has(.spacer)) .ce-block__content {
+	position: relative;
+	border-radius: 12px;
+	background: #ffffff;
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover Glow */
+/* Hover Glow (NO spacer)/ Header */
+.ce-block:not(:has(.ce-header)):not(:has(.spacer)) .ce-block__content:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 0 0 1px var(--orange-focus), 0 6px 18px rgba(243, 97, 0, 0.35),
+		0 0 12px rgba(243, 97, 0, 0.45);
+	z-index: 3;
+}
+
+@keyframes glowPulse {
+	0% {
+		box-shadow: 0 0 6px var(--orange-focus);
+	}
+	50% {
+		box-shadow: 0 0 20px var(--orange-focus);
+	}
+	100% {
+		box-shadow: 0 0 6px var(--orange-focus);
+	}
+}
+
+/* Apply animation */
+.ce-block__content.glow-animate {
+	animation: glowPulse 2.2s ease-in-out infinite;
+}
+
+[data-theme="light"] .widget.shortcut-widget-box:not(.edit-mode),
+[data-theme="light"] .widget.number-widget-box:not(.edit-mode),
+[data-theme="light"] .widget.quick-list-widget-box:not(.edit-mode),
+[data-theme="light"] .widget.dashboard-widget-box:not(.edit-mode),
+[data-theme="light"] .widget.custom-block-widget-box:not(.edit-mode),
+[data-theme="light"] .widget.links-widget-box:not(.edit-mode) {
+	border: 1px solid #e5e7eb; /* light gray border */
+	border-radius: 12px; /* smooth corners */
+	background: #fff;
+	transition: all 0.25s ease;
+}
+
+/* Remove inner hover border only */
+[data-theme="light"] .widget.shortcut-widget-box:not(.edit-mode):hover,
+[data-theme="light"] .widget.number-widget-box:not(.edit-mode):hover,
+[data-theme="light"] .widget.quick-list-widget-box:not(.edit-mode):hover,
+[data-theme="light"] .widget.dashboard-widget-box:not(.edit-mode):hover,
+[data-theme="light"] .widget.custom-block-widget-box:not(.edit-mode):hover,
+[data-theme="light"] .widget.links-widget-box:not(.edit-mode):hover {
+	border-color: var(--primary);
+	box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+/* Prevent inner hover bg */
+// .widget.shortcut-widget-box:hover .widget-body a {
+// 	background-color: transparent !important;
+// }
+
+/* Only user menu dropdown */
+.navbar .dropdown-menu.dropdown-menu-right {
+	background-color: #ffffff !important;
+	backdrop-filter: none !important;
+	opacity: 1 !important;
+}
+
+.page-head {
+	margin-left: 2.4rem;
+}
+
+/* We can  Apply glow to specific card 
+.ce-block__content:has([shortcut_name="Sales Invoice"]) {
+	animation: glowPulse 2.2s ease-in-out infinite;
+}*/
+
+/* ======================================
+   DESK CONTENT – LEFT SPACING FIX
+   ====================================== */
+
+/* Main content container */
+.layout-main-section {
+	padding-left: 32px !important;
+}
+
+/* Optional: section headings spacing */
+.layout-main-section h3,
+.layout-main-section .section-head {
+	margin-left: 4px;
+}
+/* ======================================
+   FORM FOOTER (COMMENTS / ACTIVITY)
+   LEFT SPACING FIX
+   ====================================== */
+
+.form-footer {
+	padding-left: 32px !important;
+	padding-right: 16px;
+}
+
+/* ======================================
+   TABLET SPACING (768px - 991px)
+   ====================================== */
+
+@media (min-width: 768px) and (max-width: 991px) {
+	.layout-main-section {
+		padding-left: 24px !important;
+		padding-right: 20px;
+	}
+
+	.form-footer {
+		padding-left: 24px !important;
+		padding-right: 20px;
+	}
+}
+/* ======================================
+   MOBILE SPACING (<= 767px)
+   ====================================== */
+
+@media (max-width: 767px) {
+	/* Main content */
+	.layout-main-section {
+		padding-left: 12px !important;
+		padding-right: 12px;
+	}
+
+	/* Comments / Activity */
+	.form-footer {
+		padding-left: 12px !important;
+		padding-right: 12px;
+	}
+
+	/* Timeline items spacing */
+	.timeline-item,
+	.comment-box {
+		margin-left: 0 !important;
+	}
+}
+/* FORCE sidebar labels to wrap into 2 lines */
+[data-page-route="Workspaces"] .standard-sidebar .standard-sidebar-item .sidebar-item-label {
+	white-space: normal !important;
+	overflow: visible !important;
+	text-overflow: unset !important;
+	word-break: break-word !important;
+	line-height: 1.2;
+	max-width: 110px; /* controls where line breaks */
+	display: block;
+}
+/* ===== FORCE OVERRIDE SUNDAY COLOR ===== */
+
+body .fc-unthemed td.fc-sun,
+body .fc td.fc-day-sun,
+body .fc .fc-day-sun {
+    background-color: #f1b592 !important;
+}
